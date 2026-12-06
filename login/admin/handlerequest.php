@@ -1,9 +1,10 @@
 <?php
 include ($_SERVER['DOCUMENT_ROOT'].'/code/dbcon.php');
+include __DIR__ . "/../adminvalidation.php";
 	  
 if($_GET['from'] == "booking"){
 	if($_GET['type'] == "accept"){
-		$id = $_GET['id'];
+		$id = (int)$_GET['id'];
 		
 		$con->beginTransaction();
         $query = "UPDATE booking_request set status = 1 where ID = $id;";
@@ -29,7 +30,7 @@ if($_GET['from'] == "booking"){
 			header("Location: booking_request.php?status=failed");
 		}
 	}else{
-		$id = $_GET['id'];
+		$id = (int)$_GET['id'];
 		$con->beginTransaction();
         $query = "UPDATE booking_request set status = 2 where ID = $id;";
 		$result = $con->prepare($query);
@@ -46,7 +47,7 @@ if($_GET['from'] == "booking"){
 	  
 if($_GET['from'] == "changeroom"){
 	if($_GET['type'] == "accept"){
-		$id = $_GET['id'];
+		$id = (int)$_GET['id'];
 		
 		$con->beginTransaction();
         $query = "UPDATE change_room_request set status = 1 where ID = $id;";
@@ -74,7 +75,7 @@ if($_GET['from'] == "changeroom"){
 			header("Location: change_room_request.php?status=failed");
 		}
 	}else{
-		$id = $_GET['id'];
+		$id = (int)$_GET['id'];
 		$con->beginTransaction();
         $query = "UPDATE change_room_request set status = 2 where ID = $id;";
 		$result = $con->prepare($query);
@@ -91,7 +92,7 @@ if($_GET['from'] == "changeroom"){
 	  
 if($_GET['from'] == "cancelroom"){
 	if($_GET['type'] == "accept"){
-		$id = $_GET['id'];
+		$id = (int)$_GET['id'];
 		
 		$con->beginTransaction();
         $query = "UPDATE cancle_room_request set status = 1 where ID = $id;";
@@ -112,7 +113,7 @@ if($_GET['from'] == "cancelroom"){
 			header("Location: Cancel_Room_Requests.php?status=failed");
 		}
 	}else{
-		$id = $_GET['id'];
+		$id = (int)$_GET['id'];
 		$con->beginTransaction();
         $query = "UPDATE cancle_room_request set status = 2 where ID = $id;";
 		$result = $con->prepare($query);
@@ -128,7 +129,7 @@ if($_GET['from'] == "cancelroom"){
 	  
 if($_GET['from'] == "maintenance"){
 	if($_GET['type'] == "accept"){
-		$id = $_GET['id'];
+		$id = (int)$_GET['id'];
 		
 		$con->beginTransaction();
         $query = "UPDATE maintainence_request set status = 1 where ID = $id;";
@@ -141,7 +142,7 @@ if($_GET['from'] == "maintenance"){
 			header("Location: maintenance_requests.php?status=failed");
 		}
 	}else{
-		$id = $_GET['id'];
+		$id = (int)$_GET['id'];
 		$con->beginTransaction();
         $query = "UPDATE maintainence_request set status = 2 where ID = $id;";
 		$result = $con->prepare($query);
